@@ -25,6 +25,22 @@ import uuid
 import warnings
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
+import os
+from flask import Flask, send_from_directory
+
+app = Flask(__name__, static_folder='static', static_url_path='/static')
+
+# সঠিক পাথ নিশ্চিত করতে os.path ব্যবহার করুন
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+TEMPLATES_DIR = os.path.join(BASE_DIR, 'templates')
+
+@app.route('/')
+def dashboard():
+    return send_from_directory(TEMPLATES_DIR, 'dashboard.html')
+
+@app.route('/admin-panel')
+def admin_panel():
+    return send_from_directory(TEMPLATES_DIR, 'admin.html')
 
 if sys.platform == "win32":
     try:
